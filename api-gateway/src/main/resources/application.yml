@@ -1,0 +1,22 @@
+server:
+  port: 9090
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: loan-service
+          uri: lb://loan-application-service 
+          predicates:
+            - Path=/loan/**
+        - id: cibil-service
+          uri: lb://cibil-score-service
+          predicates:
+            - Path=/cibil/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
